@@ -1,0 +1,57 @@
+name: Thermostat
+products:
+  - id: fgzrsby1qkywpnua
+    manufacturer: EMOS
+    model: P56S11
+
+entities:
+  - entity: climate
+    translation_key: thermostat
+    dps:
+      - id: 2
+        type: string
+        name: hvac_mode
+        mapping:
+          - dps_val: "off"
+            value: "off"
+          - dps_val: auto
+            value: auto
+          - dps_val: manual
+            value: heat
+          - dps_val: temporary
+            value: auto
+            hidden: true
+          - dps_val: holiday
+            value: auto
+            hidden: true
+
+      - id: 3
+        type: integer
+        name: temperature
+        range:
+          min: 70
+          max: 300
+        mapping:
+          - scale: 10
+            step: 1
+
+      - id: 24
+        type: integer
+        name: current_temperature
+        readonly: true
+        mapping:
+          - scale: 10
+
+      - id: 32
+        type: string
+        name: hvac_action
+        readonly: true
+        mapping:
+          - dps_val: heat
+            value: heating
+          - dps_val: "off"
+            value: idle
+            constraint: hvac_mode
+            conditions:
+              - dps_val: "off"
+                value: "off"
